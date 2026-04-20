@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Animal List</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <a th:href="@{/animals/add}" class="btn btn-success font-weight-bold">Add</a>
+        </div>
+        <div class="card-body">
+            <form th:action="@{/animals}" method="get" class="row g-3 mb-4">
+                <div class="col-auto">
+                    <input type="text" name="keyword" th:value="${keyword}" class="form-control" placeholder="Search...">
+                </div>
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-primary">Search</button>
+                </div>
+            </form>
+
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Species</th>
+                    <th>Age</th>
+                    <th>Image</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="a : ${animals}">
+                    <td th:text="${a.id}"></td>
+                    <td th:text="${a.name}" class="fw-bold"></td>
+                    <td><span class="badge bg-secondary" th:text="${a.species}"></span></td>
+                    <td th:text="${a.age}"></td>
+                    <td>
+                        <img th:src="@{'/images/' + ${a.animalImage}}" width="50" height="50" class="rounded shadow-sm">
+                    </td>
+                    <td>
+                        <a th:href="@{'/animals/delete/' + ${a.id}}"
+                           class="btn btn-sm btn-outline-danger"
+                           onclick="return confirm('Bạn có chắc chắn muốn xóa không?')">Xóa</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
